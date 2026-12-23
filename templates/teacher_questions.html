@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Questions{% endblock %}
+{% block content %}
+<div class="head">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span class="eyebrow">Student questions</span>
+    <h1>{{ 'Waiting for your answer' if show == 'open' else 'Answered questions' }}</h1>
+  </div>
+  <nav class="tabs" aria-label="Filter questions">
+    <a href="{{ url_for('teacher_questions', show='open') }}" class="{{ 'on' if show == 'open' }}">Waiting</a>
+    <a href="{{ url_for('teacher_questions', show='answered') }}" class="{{ 'on' if show != 'open' }}">Answered</a>
+  </nav>
+</div>
+{% if questions %}
+<div class="qlist">
+  {% for q in questions %}{% include "_question.html" %}{% endfor %}
+</div>
+{% else %}
+<div class="panel empty">
+  <h2 style="font-size:22px">{{ 'All caught up' if show == 'open' else 'Nothing answered yet' }}</h2>
+  <p class="muted">{{ 'No questions are waiting for an answer.' if show == 'open' else 'Questions you answer will appear here.' }}</p>
+</div>
+{% endif %}
+{% endblock %}

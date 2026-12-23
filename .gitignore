@@ -1,0 +1,12 @@
+# Private data: the database and the secret key. Never upload these.
+instance/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local tool settings
+.claude/
+.venv/
+venv/
+.env

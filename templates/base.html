@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Learning Portal{% endblock %} · The AI Odyssey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% block body %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="7" fill="#5CE1F2"></circle>
+      <ellipse cx="20" cy="20" rx="17" ry="7" stroke="#A98BFF" stroke-width="1.6" transform="rotate(-28 20 20)"></ellipse>
+      <ellipse cx="20" cy="20" rx="17" ry="7" stroke="#5CE1F2" stroke-width="1.2" opacity=".6" transform="rotate(32 20 20)"></ellipse>
+    </svg>
+    <div><b>The AI Odyssey</b><br><span>Learning Portal · LMS</span></div>
+  </a>
+  {% if me %}
+  <nav class="nav" aria-label="Main">
+    {% if me.role == 'teacher' %}
+      <a href="{{ url_for('teacher_dashboard') }}" class="{{ 'on' if request.endpoint in ('teacher_dashboard','student_detail','student_edit','student_new') }}">Students</a>
+      <a href="{{ url_for('teacher_questions') }}" class="{{ 'on' if request.endpoint == 'teacher_questions' }}">Questions{% if open_count %}<span class="badge">{{ open_count }}</span>{% endif %}</a>
+    {% else %}
+      <a href="{{ url_for('my_dashboard') }}" class="on">My dashboard</a>
+      <a href="{{ url_for('my_dashboard') }}#ask">Ask a question</a>
+    {% endif %}
+  </nav>
+  <div class="who">
+    <span>Signed in as <b style="color:#fff">{{ me.username }}</b> · {{ me.role }}</span>
+    <form class="inline" method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost btn-sm" type="submit">Sign out</button>
+    </form>
+  </div>
+  {% endif %}
+</header>
+<main class="page">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}" role="status">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<div class="head">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span class="eyebrow">My dashboard</span>
+    <h1>Hello, {{ s.name }}</h1>
+  </div>
+</div>
+
+<div class="two">
+  <div class="main">
+    <section class="panel pad" style="display:flex;flex-direction:column;gap:20px">
+      <span class="eyebrow">My progress</span>
+      <div class="ring-wrap">
+        <div class="ring" style="--p:{{ s.pct }}" role="img" aria-label="{{ s.pct }} percent of classes finished"><span><b>{{ s.pct }}%</b><small>complete</small></span></div>
+        <div class="big-num"><b>{{ s.done }}</b><span class="muted">classes finished</span></div>
+        <div class="big-num left"><b>{{ s.left }}</b><span class="muted">{{ 'class' if s.left == 1 else 'classes' }} left to finish</span></div>
+      </div>
+      <p style="color:#C9D0EA">
+        {% if s.left == 0 %}You have finished every class. Congratulations on completing the course!
+        {% else %}{{ s.left }} more {{ 'class' if s.left == 1 else 'classes' }} to go. Keep it up!{% endif %}
+      </p>
+    </section>
+
+    <section id="ask" class="panel pad" style="display:flex;flex-direction:column;gap:16px">
+      <span class="eyebrow">Ask a question</span>
+      <form method="post" style="display:flex;flex-direction:column;gap:12px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="question" style="font-size:14px;color:#C9D0EA">Stuck on something? Your teacher will answer here.</label>
+        <textarea id="question" name="question" maxlength="2000" required placeholder="Type your question…"></textarea>
+        <div><button class="btn btn-primary" type="submit">Send question</button></div>
+      </form>
+      {% if questions %}
+      <h2 style="font-size:20px;margin-top:8px">My questions</h2>
+      <div class="qlist">
+        {% for q in questions %}{% include "_question.html" %}{% endfor %}
+      </div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="side">
+    <section class="panel pad" style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">My details</span>
+      <dl class="info" style="margin:0;grid-template-columns:1fr">
+        <div><dt>Name</dt><dd>{{ s.name }}</dd></div>
+        <div><dt>Phone number</dt><dd class="mono" style="font-size:16px">{{ s.phone or '—' }}</dd></div>
+        <div><dt>Date joined</dt><dd>{{ s.joined_on|pretty_date }}</dd></div>
+        <div><dt>Total classes</dt><dd>{{ s.total }}</dd></div>
+      </dl>
+    </section>
+    <section class="panel pad" style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow">Notes from my teacher</span>
+      {% if s.notes %}<p class="notes">{{ s.notes }}</p>{% else %}<p class="muted">No notes yet.</p>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

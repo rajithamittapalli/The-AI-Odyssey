@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ s.name }}{% endblock %}
+{% block content %}
+<div class="head">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <a href="{{ url_for('teacher_dashboard') }}" style="font-size:14px">← All students</a>
+    <h1>{{ s.name }}</h1>
+    <span class="muted mono">@{{ s.username }}</span>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('student_edit', sid=s.id) }}">Edit details</a>
+    <form class="inline" method="post" action="{{ url_for('student_delete', sid=s.id) }}" onsubmit="return confirm('Remove this student and all their questions? This cannot be undone.');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-danger" type="submit">Remove student</button>
+    </form>
+  </div>
+</div>
+
+<div class="two">
+  <div class="main">
+    <section class="panel pad" style="display:flex;flex-direction:column;gap:20px">
+      <span class="eyebrow">Progress</span>
+      <div class="ring-wrap">
+        <div class="ring" style="--p:{{ s.pct }}" role="img" aria-label="{{ s.pct }} percent of classes finished"><span><b>{{ s.pct }}%</b><small>complete</small></span></div>
+        <div class="big-num"><b>{{ s.done }}</b><span class="muted">classes finished</span></div>
+        <div class="big-num left"><b>{{ s.left }}</b><span class="muted">left to finish</span></div>
+      </div>
+      <div class="step">
+        <form class="inline" method="post" action="{{ url_for('student_class_step', sid=s.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="step" value="down"><input type="hidden" name="back" value="{{ request.path }}">
+          <button class="btn btn-ghost btn-sm" type="submit" {{ 'disabled' if s.done == 0 }}>− One class</button>
+        </form>
+        <form class="inline" method="post" action="{{ url_for('student_class_step', sid=s.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="step" value="up"><input type="hidden" name="back" value="{{ request.path }}">
+          <button class="btn btn-primary btn-sm" type="submit" {{ 'disabled' if s.left == 0 }}>+ Mark a class finished</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel pad" style="display:flex;flex-direction:column;gap:16px">
+      <span class="eyebrow">Questions from {{ s.name }}</span>
+      {% if questions %}
+      <div class="qlist">
+        {% for q in questions %}{% include "_question.html" %}{% endfor %}
+      </div>
+      {% else %}
+      <p class="muted">No questions yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="side">
+    <section class="panel pad" style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Details</span>
+      <dl class="info" style="margin:0;grid-template-columns:1fr">
+        <div><dt>Phone number</dt><dd class="mono" style="font-size:16px">{{ s.phone or '—' }}</dd></div>
+        <div><dt>Date joined</dt><dd>{{ s.joined_on|pretty_date }}</dd></div>
+        <div><dt>Total classes</dt><dd>{{ s.total }}</dd></div>
+      </dl>
+    </section>
+    <section class="panel pad" style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow">Notes</span>
+      {% if s.notes %}<p class="notes">{{ s.notes }}</p>{% else %}<p class="muted">No notes yet. Add some from Edit details.</p>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

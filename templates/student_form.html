@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit student' if editing else 'Add student' }}{% endblock %}
+{% block content %}
+<div class="head">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <a href="{{ url_for('student_detail', sid=sid) if editing else url_for('teacher_dashboard') }}" style="font-size:14px">← Back</a>
+    <h1>{{ 'Edit ' ~ data.name if editing else 'Add a student' }}</h1>
+  </div>
+</div>
+
+{% if errors %}
+<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<form method="post" class="panel pad" style="display:flex;flex-direction:column;gap:28px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span class="eyebrow">Student details</span>
+    <div class="form-grid">
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" required value="{{ data.name or '' }}"></div>
+      <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" value="{{ data.phone or '' }}"></div>
+      <div class="field"><label for="joined_on">Date joined</label><input id="joined_on" name="joined_on" type="date" required value="{{ data.joined_on or today }}"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span class="eyebrow">Classes</span>
+    <div class="form-grid">
+      <div class="field"><label for="total_classes">Total classes in the course</label><input id="total_classes" name="total_classes" type="number" min="1" required value="{{ data.total_classes }}"><small>The AI Odyssey has 8 modules. Change this if your course has more classes.</small></div>
+      <div class="field"><label for="classes_done">Classes finished</label><input id="classes_done" name="classes_done" type="number" min="0" required value="{{ data.classes_done }}"><small>Classes left to finish is worked out for you.</small></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" placeholder="Strengths, things to practise, reminders…">{{ data.notes or '' }}</textarea>
+    <small>The student can read these notes on their dashboard.</small>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span class="eyebrow">Student sign-in</span>
+    <div class="form-grid">
+      <div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="off" required value="{{ data.username or '' }}"></div>
+      <div class="field">
+        <label for="password">{{ 'New password (leave empty to keep the current one)' if editing else 'Password' }}</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" {{ '' if editing else 'required' }}>
+        <small>At least 6 characters. Share it with the student privately.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">{{ 'Save changes' if editing else 'Add student' }}</button>
+    <a class="btn btn-ghost" href="{{ url_for('student_detail', sid=sid) if editing else url_for('teacher_dashboard') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

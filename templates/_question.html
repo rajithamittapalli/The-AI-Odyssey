@@ -1,0 +1,18 @@
+<article class="qitem">
+  <div class="qmeta">
+    <span>{% if q.student_name is defined and q.student_name %}<b style="color:#fff">{{ q.student_name }}</b> · {% endif %}asked {{ q.created_at }}</span>
+    {% if q.answer %}<span class="pill done">Answered</span>{% else %}<span class="pill q">Waiting for answer</span>{% endif %}
+  </div>
+  <p class="qbody">{{ q.body }}</p>
+  {% if q.answer %}
+    <div class="answer"><b>Teacher's answer · {{ q.answered_at }}</b>{{ q.answer }}</div>
+  {% elif me.role == 'teacher' %}
+    <form method="post" action="{{ url_for('answer_question', qid=q.id) }}" style="display:flex;flex-direction:column;gap:10px">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="back" value="{{ request.full_path }}">
+      <label for="ans{{ q.id }}" style="font-size:13.5px;color:#C9D0EA">Your answer</label>
+      <textarea id="ans{{ q.id }}" name="answer" required style="min-height:90px"></textarea>
+      <div><button class="btn btn-primary btn-sm" type="submit">Send answer</button></div>
+    </form>
+  {% endif %}
+</article>
