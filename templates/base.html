@@ -28,6 +28,7 @@
       <a href="{{ url_for('my_dashboard') }}" class="on">My dashboard</a>
       <a href="{{ url_for('my_dashboard') }}#ask">Ask a question</a>
     {% endif %}
+    <a href="{{ url_for('course') }}">Course</a>
   </nav>
   <div class="who">
     <span>Signed in as <b style="color:#fff">{{ me.username }}</b> · {{ me.role }}</span>
