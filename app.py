@@ -18,6 +18,8 @@ from flask import (Flask, abort, flash, g, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
+import course as course_content
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
 DB_PATH = os.environ.get("LMS_DB") or os.path.join(INSTANCE_DIR, "lms.db")
@@ -229,8 +231,17 @@ def home():
     if not teacher_exists():
         return redirect(url_for("setup"))
     if user is None:
-        return redirect(url_for("login"))
+        return redirect(url_for("course"))
     return redirect(url_for("teacher_dashboard" if user["role"] == "teacher" else "my_dashboard"))
+
+
+@app.route("/course")
+def course():
+    """The public course website: 8 lessons with quizzes. No sign-in needed."""
+    return render_template("course.html", modules=course_content.MODULES,
+                           question_count=course_content.QUESTION_COUNT,
+                           stars=course_content.STARS, nodes=course_content.NODES,
+                           rings=course_content.RINGS)
 
 
 @app.route("/setup", methods=["GET", "POST"])

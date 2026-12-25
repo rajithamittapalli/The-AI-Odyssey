@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AI Odyssey · A Beginner's Masterclass in Artificial Intelligence</title>
+  <meta name="description" content="A guided journey through how artificial intelligence began, how it evolved and where it is going. Eight modules for complete beginners.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='course.css') }}">
+</head>
+<body data-user="{{ me.id if me else 'guest' }}">
+<div style="position: relative; overflow: hidden; background: #060A18; color: #E9EDFA; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; min-height: 100vh">
+
+  <!-- starfield + nebula glow (decor) -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+    <div style="position: absolute; left: -10%; top: -200px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(169,139,255,.16), rgba(6,10,24,0) 65%)"></div>
+    <div style="position: absolute; right: -15%; top: 300px; width: 1000px; height: 1000px; border-radius: 50%; background: radial-gradient(circle, rgba(92,225,242,.12), rgba(6,10,24,0) 62%)"></div>
+    {% for s in stars %}
+      <div style="position: absolute; border-radius: 50%; background: #FFFFFF; left: {{ s.x }}; top: {{ s.y }}; width: {{ s.size }}; height: {{ s.size }}; opacity: {{ s.o }}"></div>
+    {% endfor %}
+  </div>
+
+  <!-- ================= NAV ================= -->
+  <header class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; flex-wrap: wrap">
+    <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="7" fill="#5CE1F2"></circle>
+        <ellipse cx="20" cy="20" rx="17" ry="7" stroke="#A98BFF" stroke-width="1.6" transform="rotate(-28 20 20)"></ellipse>
+        <ellipse cx="20" cy="20" rx="17" ry="7" stroke="#5CE1F2" stroke-width="1.2" opacity=".6" transform="rotate(32 20 20)"></ellipse>
+      </svg>
+      <span class="display" style="font-size: 20px; font-weight: 700; letter-spacing: -.01em">The AI Odyssey</span>
+    </a>
+    <nav aria-label="Main" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap">
+      <a class="navlink" href="#curriculum">Curriculum</a>
+      <a class="navlink" href="#player">Lessons</a>
+      <a class="navlink" href="#log">Your log</a>
+      <a class="btn btn-ghost" href="#player" data-open="1" style="min-height: 44px; padding: 0 20px; font-size: 15px">Start learning</a>
+      <a class="btn btn-primary" href="{{ url_for('home') if me else url_for('login') }}" style="min-height: 44px; padding: 0 20px; font-size: 15px">{{ 'My dashboard' if me else 'Sign in' }}</a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section id="top" class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 24px; align-items: center; padding-top: 40px; padding-bottom: 80px">
+    <div style="display: flex; flex-direction: column; gap: 28px; position: relative; z-index: 2">
+      <p class="eyebrow">A beginner's masterclass in artificial intelligence</p>
+      <h1 class="display" style="margin: 0; font-size: clamp(56px, 8vw, 104px); line-height: .95; letter-spacing: -.04em; font-weight: 700; color: #FFFFFF">The AI Odyssey</h1>
+      <p style="margin: 0; font-size: 21px; line-height: 1.6; color: #C9D0EA; max-width: 560px">From Alan Turing's first question to the AI of tomorrow: a guided journey through how artificial intelligence began, how it evolved, and where it is taking all of us.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px">
+        <a class="btn btn-primary" href="#player" data-open="1">Begin the journey
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="btn btn-ghost" href="#curriculum">See the curriculum</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 12px; border-top: 1px solid rgba(148,163,214,.18)">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px">
+          <span class="display" style="font-size: 32px; font-weight: 700; color: #FFFFFF">8</span>
+          <span style="font-size: 14px; color: #A3ACCB">modules</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px">
+          <span class="display" style="font-size: 32px; font-weight: 700; color: #FFFFFF">{{ question_count }}</span>
+          <span style="font-size: 14px; color: #A3ACCB">checkpoint questions</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px">
+          <span class="display" style="font-size: 32px; font-weight: 700; color: #FFFFFF">80+</span>
+          <span style="font-size: 14px; color: #A3ACCB">years of history</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px">
+          <span class="display" style="font-size: 32px; font-weight: 700; color: #FFFFFF">0</span>
+          <span style="font-size: 14px; color: #A3ACCB">experience needed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D neural globe -->
+    <div class="globe-holder" role="img" aria-label="A rotating 3D globe of glowing neural nodes, circled by two orbits">
+      <div class="globe-stage">
+        <div class="core"></div>
+        <div class="globe">
+          {% for r in rings %}
+            <div class="ring" style="width: {{ r.size }}; height: {{ r.size }}; margin: {{ r.m }} 0 0 {{ r.m }}; transform: {{ r.t }}"></div>
+          {% endfor %}
+          {% for n in nodes %}
+            <div class="node" style="width: {{ n.size }}; height: {{ n.size }}; margin: {{ n.m }} 0 0 {{ n.m }}; background: {{ n.c }}; box-shadow: 0 0 14px 3px {{ n.glow }}; transform: {{ n.t }}"></div>
+          {% endfor %}
+        </div>
+        <div class="orbit-tilt">
+          <div class="orbit"><div class="sat"></div></div>
+          <div class="orbit orbit-2"><div class="sat sat-c"></div></div>
+        </div>
+        <div class="tag hide-sm" style="left: -30px; top: 70px"><b>1950</b><span>The Turing Test</span></div>
+        <div class="tag hide-sm" style="right: -20px; top: 210px; animation-delay: -2s"><b>2012</b><span>Deep learning takes off</span></div>
+        <div class="tag hide-sm" style="left: 10px; bottom: 50px; animation-delay: -4s"><b>2022</b><span>Generative AI goes public</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CURRICULUM ================= -->
+  <section id="curriculum" class="wrap" style="display: flex; flex-direction: column; gap: 40px; padding-top: 60px; padding-bottom: 110px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px 60px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+        <p class="eyebrow">The curriculum</p>
+        <h2 class="display" style="margin: 0; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; color: #FFFFFF">Eight modules. One story: past, present and future.</h2>
+      </div>
+      <p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.65; color: #B4BCD8">Each module is a short lesson followed by a three-question checkpoint. Take them in order for the full story, or jump straight to the era you are curious about.</p>
+    </div>
+    <div class="plane">
+      <div class="plane-grid">
+        {% for m in modules %}
+          <a class="mcard" href="#player" data-open="{{ m.n }}">
+            <span class="act {{ 'act-v' if m.n == 8 }}">{{ m.act }}</span>
+            <div style="display: flex; align-items: baseline; gap: 14px">
+              <span class="num3d num3d-sm" aria-hidden="true" style="transform: none">{{ '%02d' % m.n }}</span>
+              <span class="era">{{ m.era }}</span>
+            </div>
+            <h3>{{ m.title }}</h3>
+            <p>{{ m.line }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LESSON PLAYER ================= -->
+  <section id="player" class="wrap" style="display: flex; flex-direction: column; gap: 40px; padding-top: 40px; padding-bottom: 110px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p class="eyebrow">Lesson player</p>
+      {% for m in modules %}
+      <h2 class="display" data-module="{{ m.n }}"{{ ' hidden' if not loop.first }} style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #FFFFFF">Module {{ '%02d' % m.n }} of 08: {{ m.title }}</h2>
+      {% endfor %}
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 44px; align-items: flex-start">
+      <!-- module rail -->
+      <nav aria-label="Course modules" style="flex: 1 1 270px; max-width: 100%; display: flex; flex-direction: column; gap: 14px">
+        <span class="mono" style="font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8E98BC">Course modules</span>
+        <div class="rail">
+          {% for m in modules %}
+          <button type="button" class="rail-btn{{ ' is-active' if loop.first }}" data-open="{{ m.n }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+            <span class="rn">{{ '%02d' % m.n }}</span>
+            <span>{{ m.title }}</span>
+            <span class="rs" data-status="{{ m.n }}"></span>
+          </button>
+          {% endfor %}
+        </div>
+      </nav>
+
+      <!-- module content: every lesson is on the page, course.js shows one at a time -->
+      <article style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 44px">
+        {% include "_course_lessons.html" %}
+
+        {% for m in modules %}
+        <div class="quiz" data-module="{{ m.n }}" data-quiz="{{ m.n }}"{{ ' hidden' if not loop.first }}>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: baseline">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <p class="eyebrow">Checkpoint quiz · Module {{ '%02d' % m.n }}</p>
+              <h3 class="display" style="margin: 0; font-size: 26px; color: #FFFFFF; font-weight: 600">Check what you learned</h3>
+            </div>
+            <span class="mono" data-score style="font-size: 14px; color: #C9D0EA">{{ m.quiz|length }} questions</span>
+          </div>
+          <div class="qgrid">
+            {% for q in m.quiz %}
+            <div class="qcard" data-question="{{ m.n }}-{{ loop.index0 }}" data-answer="{{ q.answer }}">
+              <p class="qtext">{{ loop.index }}. {{ q.q }}</p>
+              <div class="opts">
+                {% for o in q.options %}
+                <button type="button" class="opt"><span class="letter">{{ 'ABCD'[loop.index0] }}</span><span>{{ o }}</span></button>
+                {% endfor %}
+              </div>
+              <div role="status"><p class="why" hidden><strong data-verdict></strong> {{ q.why }}</p></div>
+            </div>
+            {% endfor %}
+          </div>
+          <div data-retake hidden><button type="button" class="btn btn-ghost" style="min-height: 44px; font-size: 15px">Retake this quiz</button></div>
+        </div>
+        <div class="pnav" data-module="{{ m.n }}"{{ ' hidden' if not loop.first }}>
+          {% if not loop.first %}<a class="btn btn-ghost" href="#player" data-open="{{ loop.previtem.n }}">← {{ loop.previtem.title }}</a>{% endif %}
+          {% if not loop.last %}<a class="btn btn-primary" href="#player" data-open="{{ loop.nextitem.n }}" style="margin-left: auto">Next: {{ loop.nextitem.title }} →</a>
+          {% else %}<a class="btn btn-primary" href="#log" style="margin-left: auto">See your Odyssey log →</a>{% endif %}
+        </div>
+        {% endfor %}
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= YOUR LOG ================= -->
+  <section id="log" class="wrap" style="padding-top: 20px; padding-bottom: 110px">
+    <div class="panel" style="position: relative; overflow: hidden; padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 32px; border-radius: 28px; background: radial-gradient(90% 120% at 100% 0%, rgba(92,225,242,.16), rgba(15,22,54,.9) 55%)">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+          <p class="eyebrow">Your Odyssey log</p>
+          <h2 class="display" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #FFFFFF" id="log-title">Your journey starts here</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9D0EA" id="log-msg">Answer the checkpoint quiz at the end of each module. Your scores collect here so you can see how far you have travelled.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+          <span class="display" style="font-size: 64px; font-weight: 700; line-height: 1; color: #FFFFFF"><span id="log-correct">0</span><span style="font-size: 28px; color: #A3ACCB"> / {{ question_count }}</span></span>
+          <span class="mono" style="font-size: 13px; color: #A3ACCB">correct answers</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px; color: #C9D0EA"><span>Progress</span><span class="mono"><span id="log-answered">0</span> of {{ question_count }} answered</span></div>
+        <div class="bar-track" style="height: 12px"><div class="bar-fill" id="log-bar" style="width: 0; background: linear-gradient(90deg, #5CE1F2, #A98BFF)"></div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
+        {% for m in modules %}
+          <a class="rail-btn" href="#player" data-open="{{ m.n }}">
+            <span class="rn">{{ '%02d' % m.n }}</span>
+            <span>{{ m.title }}</span>
+            <span class="rs" data-log="{{ m.n }}">not started</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="wrap" style="display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; padding-top: 32px; padding-bottom: 48px; border-top: 1px solid rgba(148,163,214,.16)">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span class="display" style="font-size: 18px; font-weight: 700; color: #FFFFFF">The AI Odyssey</span>
+      <span style="font-size: 14px; color: #A3ACCB">A beginner's masterclass in artificial intelligence: from Turing to tomorrow.</span>
+    </div>
+    <a class="navlink" href="#top">Back to top ↑</a>
+  </footer>
+</div>
+<script src="{{ url_for('static', filename='course.js') }}"></script>
+</body>
+</html>

@@ -2,6 +2,11 @@
 
 A Python (Flask) dashboard for the students of the AI Odyssey class.
 
+**Course website** (the front page, open to everyone)
+- 8 lessons on how AI began, how it works and what comes next, each with a 3-question quiz
+- Quiz scores are remembered in the visitor's own browser; they are not sent to the teacher
+- Lesson text: `templates/_course_lessons.html`. Module titles and quizzes: `course.py`
+
 **Teacher**
 - Add, edit and remove students: name, phone number, date joined, notes
 - Track classes finished; "left to finish" is calculated automatically (default course: 8 classes)
